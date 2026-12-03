@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37530.7
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Trap.AngryCustomerRecovery.Plugins", "Trap.AngryCustomerRecovery.Plugins.csproj", "{BD64E37C-F472-4F51-85EC-98EDD3B59ABC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BD64E37C-F472-4F51-85EC-98EDD3B59ABC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD64E37C-F472-4F51-85EC-98EDD3B59ABC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD64E37C-F472-4F51-85EC-98EDD3B59ABC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD64E37C-F472-4F51-85EC-98EDD3B59ABC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {03C5A2C2-13FD-482C-8E09-26C806E8D8E2}
+	EndGlobalSection
+EndGlobal
