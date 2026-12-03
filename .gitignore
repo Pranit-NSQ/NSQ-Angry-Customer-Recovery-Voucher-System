@@ -1,0 +1,111 @@
+# =========================
+# Visual Studio
+# =========================
+
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build folders
+bin/
+obj/
+Debug/
+Release/
+
+# Visual Studio Cache
+*.cache
+*.dbmdl
+
+# =========================
+# NuGet Packages
+# =========================
+
+packages/
+*.nupkg
+
+# =========================
+# C# Plugin Files
+# =========================
+
+TestResults/
+[Bb]uild[Ll]og.*
+
+# ReSharper
+_ReSharper*/
+*.ReSharper
+*.DotSettings.user
+
+# =========================
+# Logs
+# =========================
+
+*.log
+logs/
+Log/
+
+# =========================
+# Temporary Files
+# =========================
+
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# =========================
+# Power Platform
+# =========================
+
+PowerPlatformPackages/
+pac-cache/
+*.deploymentsettings.json
+
+# Ignore unpacked solution backup files
+*.zip.bak
+
+# =========================
+# Environment files
+# =========================
+
+.env
+.env.*
+
+# Ignore secrets
+secrets.json
+appsettings.Development.json
+
+# =========================
+# OS Generated Files
+# =========================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Node Modules (if used later)
+# =========================
+
+node_modules/
+
+# =========================
+# Power Automate Exports
+# =========================
+
+*.msapp.autosave
+
+# =========================
+# GitHub
+# =========================
+
+.github/*.log
+
+# =========================
+# Keep documentation files
+# =========================
+
+!Docs/**
+!README.md
