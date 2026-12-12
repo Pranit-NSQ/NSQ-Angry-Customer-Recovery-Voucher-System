@@ -110,3 +110,68 @@ function validateCustomerFields(executionContext) {
         }
     }
 }
+
+
+
+
+
+
+
+// Validate that at least one contact detail is provided
+function validateContactInformation(executionContext) {
+
+    var formContext = executionContext.getFormContext();
+
+    try {
+
+        // Get Email and Business Phone attributes
+        var emailAttr = formContext.getAttribute("emailaddress1");
+        var phoneAttr = formContext.getAttribute("telephone1");
+
+        // Get field values safely
+        var email = emailAttr ? emailAttr.getValue() : null;
+        var phone = phoneAttr ? phoneAttr.getValue() : null;
+
+        // Clear previous notification
+        formContext.ui.clearFormNotification("contact_info_error");
+
+        // Check whether both fields are empty
+        var isEmailEmpty = !email || email.trim() === "";
+        var isPhoneEmpty = !phone || phone.trim() === "";
+
+        if (isEmailEmpty && isPhoneEmpty) {
+
+            // Display error at form level
+            formContext.ui.setFormNotification(
+                "Please enter at least one contact information: Email or Business Phone.",
+                "ERROR",
+                "contact_info_error"
+            );
+
+            // Prevent saving the form
+            var eventArgs = executionContext.getEventArgs();
+
+            if (eventArgs && eventArgs.preventDefault) {
+                eventArgs.preventDefault();
+            }
+        }
+
+    } catch (error) {
+
+        // Log unexpected errors
+        console.error("Contact Information Validation Error:", error);
+
+        formContext.ui.setFormNotification(
+            "Unable to validate contact information. Please contact your administrator.",
+            "ERROR",
+            "contact_info_error"
+        );
+
+        // Prevent save if validation fails unexpectedly
+        var eventArgs = executionContext.getEventArgs();
+
+        if (eventArgs && eventArgs.preventDefault) {
+            eventArgs.preventDefault();
+        }
+    }
+}
