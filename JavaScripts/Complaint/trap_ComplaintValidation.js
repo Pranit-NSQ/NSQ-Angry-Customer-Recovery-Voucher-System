@@ -76,3 +76,106 @@ ComplaintValidation.handleOverriddenSeverity = function (executionContext) {
         justificationControl.setVisible(false);
     }
 };
+
+
+
+
+
+
+
+
+
+var ComplaintValidation = ComplaintValidation || {};
+
+// Fields required only when Submit Complaint = Yes
+ComplaintValidation.requiredFields = [
+    "trap_incidenttype",
+    "trap_issuesummary",
+    "trap_description",
+    "trap_complaintdate",
+    "trap_channel",
+    "trap_bookingreference",
+    "trap_showname",
+    "trap_showidentifier"
+];
+
+// Fields that should be locked based on Complaint Status
+ComplaintValidation.lockFields = [
+    "trap_customer",
+    ...ComplaintValidation.requiredFields
+];
+
+
+// Make fields mandatory based on Submit Complaint
+ComplaintValidation.validateRequiredFields = function (executionContext) {
+
+    var formContext = executionContext.getFormContext();
+
+    var submit = formContext.getAttribute("trap_submitcomplaint").getValue();
+
+    // Customer is ALWAYS mandatory
+    formContext.getAttribute("trap_customer").setRequiredLevel("required");
+
+    // Other fields are mandatory only when Submit Complaint = Yes
+    ComplaintValidation.requiredFields.forEach(function (fieldName) {
+
+        var field = formContext.getAttribute(fieldName);
+
+        if (field) {
+            field.setRequiredLevel(submit === true ? "required" : "none");
+        }
+
+    });
+};
+
+
+// Lock intake fields based on Complaint Status
+ComplaintValidation.lockComplaintFields = function (executionContext) {
+
+    var formContext = executionContext.getFormContext();
+
+    var status = formContext.getAttribute("trap_complaintstatus").getValue();
+
+    // Draft = 1, Info Requested = 4
+    var isDraft = status === 1;
+    var isInfoRequested = status === 4;
+
+    ComplaintValidation.lockFields.forEach(function (fieldName) {
+
+        var field = formContext.getAttribute(fieldName);
+
+        if (!field) {
+            return;
+        }
+
+        field.controls.forEach(function (control) {
+
+            // Draft: all intake fields editable
+            if (isDraft) {
+                control.setDisabled(false);
+            }
+
+            // Info Requested: Customer stays locked
+            else if (isInfoRequested) {
+                control.setDisabled(fieldName === "trap_customer");
+            }
+
+            // Other statuses: lock intake fields
+            else {
+                control.setDisabled(true);
+            }
+
+        });
+
+    });
+};
+
+
+// Run validations when form opens
+ComplaintValidation.onLoad = function (executionContext) {
+
+    ComplaintValidation.validateRequiredFields(executionContext);
+
+    ComplaintValidation.lockComplaintFields(executionContext);
+
+};
