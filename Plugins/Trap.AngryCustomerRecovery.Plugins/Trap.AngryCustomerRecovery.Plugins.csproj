@@ -96,7 +96,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Complaint Decision History\Class1.cs" />
-    <Compile Include="Complaint\Class1.cs" />
+    <Compile Include="Complaint\ComplaintUpdateAuthorizationPlugin.cs" />
     <Compile Include="Configuration\Class1.cs" />
     <Compile Include="Customer\Class1.cs" />
     <Compile Include="Email\Class1.cs" />
